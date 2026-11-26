@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Ollullo Student Review — Beta</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --bg:#ffffff; --surface:#ffffff; --surface2:#f0f2f5; --ink:#0f1419; --muted:#536471; --line:#d6dbe0;
+  --blue:#1877f2; --blue-dark:#0f5fc0;
+  --teal:#1877f2; --teal2:#0f5fc0; --amber:#ffc72c; --amber-bg:#fff3c4; --green:#137a4a; --red:#b42318;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121212; --surface:#1e1e1e; --surface2:#242424; --ink:#e8eaed; --muted:#9aa0a6; --line:#3c4043; --amber-bg:#3a2f05; }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:15px}
+a{color:var(--teal)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px}
+.topbar .logo{font-size:17px;font-weight:700;letter-spacing:-.02em}
+.topbar .logo span{color:var(--teal2)}
+.beta{font-size:10px;font-weight:800;letter-spacing:.08em;background:var(--amber);color:#111;padding:3px 7px;border-radius:999px;vertical-align:middle;margin-left:8px}
+.nav{display:flex;gap:4px;align-items:center}
+.nav button{font-family:inherit;font-size:14px;font-weight:500;padding:8px 10px;border:0;background:none;color:var(--ink);cursor:pointer;border-radius:6px}
+.nav button:hover{text-decoration:underline}
+.nav button.active{color:var(--teal);font-weight:700}
+.wrap{max-width:680px;margin:0 auto;padding:10px 16px 30px}
+.view{display:none}.view.active{display:block}
+.center{text-align:center}
+.wordmark{font-size:56px;font-weight:800;letter-spacing:-.04em;margin:9vh 0 0;line-height:1;color:var(--ink)}
+.wordmark span{color:var(--ink)}
+@media(max-width:600px){.wordmark{font-size:44px;margin-top:5vh}}
+.headline{font-size:19px;color:var(--ink);margin:14px 0 26px;font-weight:400;text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:5px;text-underline-offset:6px}
+.price-line{font-size:13.5px;color:var(--muted);margin:14px 0 0}
+.price-line b{color:var(--ink)}
+h2{font-size:24px;font-weight:600;letter-spacing:-.01em;margin:4vh 0 6px;text-align:center}
+.sub{color:var(--muted);text-align:center;margin:0 0 20px;font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;max-width:560px;margin:0 auto}
+.card.wide{max-width:680px}
+.btn{font-family:inherit;font-weight:600;border:0;border-radius:999px;padding:12px 20px;cursor:pointer;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-size:14.5px}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-amber{background:var(--amber);color:#111}
+.btn-ghost{background:var(--surface2);border:1px solid var(--line);color:var(--ink)}
+.linklike{background:none;border:0;color:var(--teal);font-weight:600;cursor:pointer;padding:6px;font-size:14px;font-family:inherit}
+.pill{font-size:12px;font-weight:700;padding:5px 9px;border-radius:999px;display:inline-block}
+.pill-free{background:#e6f4ea;color:#137a4a}
+.pill-core{background:var(--amber);color:#4d3800}
+.drop{border:1px solid var(--line);border-radius:999px;padding:16px 22px;text-align:center;background:var(--surface);cursor:pointer;box-shadow:0 1px 6px rgba(32,33,36,.08);max-width:584px;margin:0 auto}
+.drop:hover{box-shadow:0 2px 10px rgba(32,33,36,.14)}
+.drop.drag{border-color:var(--teal);background:var(--amber-bg)}
+.drop p{margin:2px 0}
+input[type=file]{display:none}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:15px;min-height:46px;font-family:inherit}
+label{font-size:13px;font-weight:600;display:block;margin:14px 0 5px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;padding:9px 8px;border-bottom:2px solid var(--line);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.table-wrap{overflow:auto;max-height:420px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:var(--surface2);border-radius:12px;padding:12px;text-align:center}
+.stats .stat:nth-child(3){background:var(--amber-bg);border:1px solid var(--amber)}
+.stats .stat:nth-child(3) b{color:var(--ink)}
+.stat b{font-size:24px;display:block;line-height:1.1}
+.progress{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--teal);width:0%}
+.steps{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:18px 0 12px}
+.step{font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;color:var(--muted)}
+.step.on{background:var(--ink);color:var(--bg)}
+.pay-opt{background:var(--surface);color:var(--ink)}
+.pay-opt.on{background:var(--teal);color:#fff;border-color:var(--teal)!important}
+.upi-qr{width:204px;height:204px;border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;text-align:center;padding:10px;margin:10px auto;background:var(--surface)}
+@media(max-width:700px){.upi-qr-wrap{display:none}}
+@media(min-width:701px){.upi-appbtn{display:none}}
+.notice{background:var(--amber-bg);border:1px solid var(--amber);border-radius:10px;padding:10px 13px;font-size:13.5px}
+.timeline{list-style:none;padding:0;margin:0}
+.timeline li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.dot{width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;flex:0 0 auto;font-size:13px}
+.dot.muted{background:var(--line);color:var(--muted)}
+.small{font-size:13px;color:var(--muted)}
+.kicker{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--teal2)}
+.foot{border-top:1px solid var(--line);margin-top:8vh;padding:14px 20px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.foot .fine{font-size:12px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+@media(max-width:600px){
+  table{font-size:12px}
+  th,td{padding:7px 5px}
+  th:last-child,td:last-child{width:52px;white-space:nowrap}
+  td .small{font-size:11px;word-break:break-word}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">ollullo<span>.com</span><span class="beta">BETA</span></div>
+  <div style="display:flex;align-items:center;gap:6px">
+    <nav class="nav" aria-label="Account">
+      <button data-view="register">Register</button>
+      <button data-view="signin">Sign in</button>
+    </nav>
+    <div id="navUser" style="display:none;align-items:center;gap:8px"><span class="small" style="font-weight:600"><span id="navUserName"></span></span><button type="button" onclick="signOut()" style="font-family:inherit;font-size:13.5px;padding:8px 10px;border:0;background:none;color:var(--ink);cursor:pointer">Sign out</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section id="view-home" class="view active">
+  <div class="center">
+    <div class="wordmark">ollullo<span>.com</span></div>
+    <p class="headline">ollullo — anyone home? we're here, drop your doc</p>
+  </div>
+
+  <div id="home-upload" style="scroll-margin-top:24px">
+    <div id="authGate" class="center">
+      <button class="btn btn-primary" onclick="go('register')">Register to upload — it's free</button>
+      <p class="small" style="margin-top:10px">University email only. Report delivered to that email — email only.</p>
+    </div>
+
+    <div id="uploadMain" style="display:none">
+      <p id="signedInLine" class="small center" style="margin:0 0 12px"></p>
+      <div class="steps"><span class="step on" id="s1">1 · Upload</span><span class="step" id="s2">2 · Page split</span><span class="step" id="s3">3 · Details</span><span class="step" id="s4">4 · Summary</span></div>
+      <div class="drop" id="dropZone" tabindex="0" role="button" aria-label="Upload document">
+        <p style="font-weight:600" id="dropTitle">Drop your doc here, or tap to choose</p>
+        <p class="small">PDF · Word (.docx) · RTF · Notepad (.txt)</p>
+      </div>
+      <div class="center" style="margin-top:12px">
+        <button class="linklike" type="button" onclick="loadDemo()">No file rn? Load the demo thesis (142 pp)</button>
+      </div>
+      <input type="file" id="fileInput" accept=".pdf,.docx,.rtf,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/rtf,text/plain">
+      <div id="parseBox" style="display:none;margin-top:18px">
+        <p style="font-weight:600;text-align:center" id="parseStatus">Reading your document…</p>
+        <div class="progress"><i id="parseBar"></i></div>
+        <p class="small center" id="parseDetail"></p>
+      </div>
+      <div id="parseError" class="notice" style="display:none;margin-top:14px"></div>
+
+      <!-- RESULTS -->
+      <div id="results" style="display:none">
+        <div id="estimateBanner" class="notice" style="display:none;margin-top:14px">Estimated count — Word, RTF and text files are estimated at ~500 words per page and verified on the server before review.</div>
+        <div class="stats">
+          <div class="stat"><span class="small" id="statTotalLabel">Total pages</span><b id="statTotal">—</b></div>
+          <div class="stat"><span class="small">Core</span><b id="statCore" style="color:var(--teal)">—</b></div>
+          <div class="stat"><span class="small">Free</span><b id="statFree">—</b></div>
+          <div class="stat"><span class="small">Price</span><b id="statPrice">—</b><span class="small" id="statPriceNote"></span></div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin:20px 0 8px">
+          <b>Page by page</b>
+          <div style="display:flex;gap:4px;flex-wrap:wrap">
+            <button class="linklike" onclick="filterTable('all')">All</button>
+            <button class="linklike" onclick="filterTable('core')">Core</button>
+            <button class="linklike" onclick="filterTable('free')">Free</button>
+            <button class="linklike" onclick="downloadCSV()">CSV</button>
+          </div>
+        </div>
+        <p class="small" id="fileMeta" style="margin:0 0 8px"></p>
+        <div class="table-wrap"><table><thead><tr><th style="width:52px">Page</th><th>Classification</th><th>Why</th><th>Charge</th></tr></thead><tbody id="pageRows"></tbody></table></div>
+        <p class="small" style="margin-top:8px">Title, contents, references, appendices and blank pages are free. Disagree with a page? Flag it in the order notes — a human verifies the count.</p>
+
+        <!-- CHECKOUT -->
+        <div style="margin-top:22px">
+          <div class="card wide" style="margin-bottom:14px">
+            <p style="margin:0">Ordering as <b id="coName">—</b> · <b id="coEmail">—</b></p>
+            <p class="small" style="margin:4px 0 0">Your report is delivered by email only, to this registered university email. Never in this site.</p>
+            <label for="couponInput">Friend coupon (BOGO)</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="couponInput" placeholder="FRIENDS4EVER+X7K9-2QMP-8Z" style="flex:1;min-width:200px;text-transform:uppercase"><button type="button" class="btn btn-ghost" onclick="applyCoupon()">Apply</button></div>
+            <p class="small" id="couponMsg" style="margin-top:6px">One coupon = up to <b>830 core pages free</b> ($8.30). Over 830, you pay only for the extra core pages.</p>
+            <label for="fType">Document type</label>
+            <select id="fType"><option>PhD dissertation</option><option>Master’s thesis</option><option>DBA / professional doctorate</option><option>Capstone / project report</option><option>Journal manuscript</option><option>Other</option></select>
+            <label for="fTurn">Turnaround</label>
+            <select id="fTurn" onchange="recalc()"><option value="0">Standard (included)</option></select>
+            <label for="fNotes">Notes (optional)</label>
+            <textarea id="fNotes" rows="2" placeholder="Style guide, deadline, pages to dispute…"></textarea>
+          </div>
+          <div class="card wide">
+            <div id="summaryLines" style="font-size:14.5px;line-height:1.9"></div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:10px;margin-top:6px"><span style="font-weight:700">Total due</span><span style="font-size:32px;font-weight:800" id="summaryTotal">$5.00</span></div>
+            <p class="small" style="margin:10px 0">Payment is set up only after your order is confirmed — UPI first, or Zelle, Cash App or PayPal. No cards. Beta: no money moves. Pay by UPI, save 10% — the discount below is the UPI price; other methods pay the full total.</p>
+            <button class="btn btn-primary" style="width:100%" onclick="placeOrder()">Place order →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONFIRMATION -->
+      <div id="confirmation" class="card wide" style="display:none;margin-top:16px">
+        <h3 style="margin:0 0 4px" id="confTitle">Test order created</h3>
+        <p id="confBody" style="color:var(--muted);margin:0 0 12px"></p>
+        <div id="confDetails" style="font-size:14.5px;line-height:1.9;background:var(--surface2);border-radius:12px;padding:14px"></div>
+
+        <div id="paymentSetup" style="margin-top:16px">
+          <div class="kicker">Order confirmed — payment unlocked</div>
+          <h4 style="margin:6px 0 4px;font-size:19px">Pay with UPI — one QR, any UPI app <span class="pill" style="background:var(--amber);color:#4d3800;vertical-align:middle">UPI −10%</span></h4>
+          <p class="small" style="margin:0 0 10px">UPI is the main way to pay. Scan the one QR with GPay, PhonePe, Paytm — any UPI app works. Paying by UPI gets a flat 10% discount.</p>
+          <div id="payTotalsBox" style="background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.9;margin:0 0 12px"></div>
+          <div id="upiPanel" style="background:var(--surface2);border-radius:12px;padding:14px;font-size:13.5px"></div>
+          <div style="display:flex;align-items:center;gap:10px;margin:18px 0 10px" aria-hidden="true"><span style="flex:1;border-top:1px solid var(--line)"></span><span class="small" style="font-weight:700">or pay another way</span><span style="flex:1;border-top:1px solid var(--line)"></span></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap" role="group" aria-label="Alternative payment methods — set up after confirmation">
+            <button type="button" class="btn pay-opt" data-pay="Zelle" onclick="selectPay('Zelle')" style="min-height:44px;padding:10px 16px;border:1px solid var(--line)">Zelle</button>
+            <button type="button" class="btn pay-opt" data-pay="Cash App" onclick="selectPay('Cash App')" style="min-height:44px;padding:10px 16px;border:1px solid var(--line)">Cash App</button>
+            <button type="button" class="btn pay-opt" data-pay="PayPal" onclick="selectPay('PayPal')" style="min-height:44px;padding:10px 16px;border:1px solid var(--line)">PayPal</button>
+          </div>
+          <div id="payPanel" style="background:var(--surface2);border-radius:12px;padding:12px 14px;font-size:13.5px;margin-top:10px">UPI is the main way to pay (panel above). Or pick Zelle, Cash App or PayPal here and pay to the details shown.</div>
+          <p class="small" style="margin-top:8px">UPI first, save 10% — or Zelle, Cash App or PayPal at full price. No cards. Beta: simulated, no money moves.</p>
+          <button type="button" class="btn btn-primary" style="margin-top:6px" onclick="confirmPaymentSetup()">Confirm payment setup (simulated)</button>
+          <p class="small" id="paySetupMsg" style="display:none;margin-top:8px;font-weight:700;color:var(--green)"></p>
+        </div>
+
+        <div id="bogoCouponTeaser" style="margin-top:16px;border:2px solid var(--amber);border-radius:12px;padding:14px;background:var(--amber-bg)">
+          <b>BOGO friend coupon — locked</b>
+          <p style="font-size:14px;margin:4px 0 0">830 core pages free for one friend. It unlocks automatically when your first review is complete and arrives with your result email.</p>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+          <button class="btn btn-primary" onclick="go('track')">Track this order →</button>
+          <button class="btn btn-ghost" onclick="resetFlow()">Run another test</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="price-line center"><b>$0.01</b> per core page · <b>$5</b> minimum per order · standard pages free · <b>all academic checks</b> · pay by UPI, save 10%</p>
+  <div id="heroUser" class="notice" style="display:none;max-width:560px;margin:14px auto 0"></div>
+
+  <div id="heroAuth" style="display:none"></div>
+</section>
+
+<!-- TRACK -->
+<section id="view-track" class="view">
+  <h2>Track your order</h2>
+  <p class="sub">Status only — your report arrives by email.</p>
+  <div class="card">
+    <label for="trackInput" style="margin-top:0">Order ID</label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="trackInput" placeholder="e.g. OLL-BETA-1001" style="flex:1;min-width:200px"><button class="btn btn-primary" onclick="trackOrder()">Look up</button></div>
+    <p class="small">Demo: <button type="button" class="linklike" style="padding:2px" onclick="document.getElementById('trackInput').value='OLL-BETA-1001';trackOrder()">OLL-BETA-1001</button> — shown completed, so you can see the coupon.</p>
+    <div id="trackResult" style="margin-top:10px"></div>
+    <div id="trackCoupon" style="display:none;margin-top:14px"></div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section id="view-register" class="view">
+  <h2>Create your account</h2>
+  <p class="sub">University email only — your report is delivered there.</p>
+  <div class="card">
+    <label for="rName" style="margin-top:0">Full name</label><input id="rName" autocomplete="name" placeholder="e.g. Alex Morgan">
+    <label for="rEmail">University email</label><input id="rEmail" type="email" autocomplete="email" placeholder="you@university.edu">
+    <label for="rMobile">Mobile number — verified by one-time code</label><input id="rMobile" type="tel" autocomplete="tel" placeholder="e.g. +1 555 123 4567">
+    <label for="rPassword">Password</label><input id="rPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters">
+    <label for="rCountry">Country</label>
+    <select id="rCountry" autocomplete="country-name" onchange="onCountryChange()"><option value="">Select country</option></select>
+    <label for="rState">State / region</label>
+    <select id="rState" autocomplete="address-level1" onchange="onStateChange()" disabled><option value="">Select state</option></select>
+    <label for="rUniversitySel">University / institution</label>
+    <select id="rUniversitySel" onchange="onUniversityChange()" disabled><option value="">Select university</option></select>
+    <div id="rUniversityOtherWrap" style="display:none">
+      <label for="rUniversityOther">University / institution name</label>
+      <input id="rUniversityOther" autocomplete="organization" placeholder="Type your university / institution">
+    </div>
+    <p class="small" style="margin-top:8px">Country first, then state, then your uni — just pick from the lists, no typing. Not listed? Choose “Other — type it”.</p>
+    <label for="rLevel">Level of study</label>
+    <select id="rLevel"><option>Master’s student</option><option>PhD candidate</option><option>DBA / professional doctorate candidate</option><option>Undergraduate</option><option>Other</option></select>
+    <div id="regError" class="notice" style="display:none;margin-top:14px"></div>
+    <button class="btn btn-primary" style="width:100%;margin-top:16px" onclick="startRegistration()">Register &amp; verify mobile →</button>
+    <p class="small" style="margin-top:10px">Beta: this account lives only in this page. Nothing is stored on a server.</p>
+    <p class="small">Already registered? <button type="button" class="linklike" style="padding:2px" onclick="go('signin')">Sign in</button></p>
+  </div>
+</section>
+
+<!-- SIGN IN -->
+<section id="view-signin" class="view">
+  <h2>Sign in</h2>
+  <p class="sub">Welcome back.</p>
+  <div class="card">
+    <label for="siEmail" style="margin-top:0">University email</label><input id="siEmail" type="email" autocomplete="email" placeholder="you@university.edu">
+    <label for="siPassword">Password</label><input id="siPassword" type="password" autocomplete="current-password" placeholder="Your password">
+    <div id="siError" class="notice" style="display:none;margin-top:14px"></div>
+    <button class="btn btn-primary" style="width:100%;margin-top:16px" onclick="signInWithPassword()">Sign in →</button>
+    <p class="small" style="margin:16px 0 0">Or use a mobile one-time code:</p>
+    <label for="siMobile">Registered mobile number</label><input id="siMobile" type="tel" autocomplete="tel" placeholder="e.g. +1 555 123 4567">
+    <button class="btn btn-ghost" style="width:100%;margin-top:10px" onclick="startSigninOtp()">Send me a code (beta) →</button>
+    <p class="small" style="margin-top:10px">No account yet? <button type="button" class="linklike" style="padding:2px" onclick="go('register')">Register</button></p>
+  </div>
+</section>
+
+<!-- OTP -->
+<section id="view-otp" class="view">
+  <h2>Enter your code</h2>
+  <p class="sub" id="otpIntro">Verify your mobile number to continue.</p>
+  <div class="card">
+    <div class="notice">Beta simulation — no SMS was sent. Use the test code below.</div>
+    <div style="text-align:center;margin:18px 0 6px">
+      <div class="small">BETA TEST CODE — for <b id="otpMobileLabel">your mobile</b></div>
+      <div id="otpTestCode" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:34px;font-weight:800;letter-spacing:.35em">------</div>
+    </div>
+    <label for="otpInput">6-digit code</label>
+    <input id="otpInput" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" style="text-align:center;font-size:22px;letter-spacing:.35em;font-family:ui-monospace,Menlo,Consolas,monospace">
+    <div id="otpError" class="notice" style="display:none;margin-top:12px"></div>
+    <button class="btn btn-primary" style="width:100%;margin-top:16px" onclick="verifyOtp()">Verify code →</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap;gap:8px">
+      <span class="small" id="otpModeLabel"></span>
+      <button class="btn btn-ghost" id="resendBtn" style="min-height:40px;padding:8px 14px" onclick="resendOtp()" disabled>Resend code in 30s</button>
+    </div>
+    <p class="small" style="margin-top:6px">Wrong number? <button type="button" class="linklike" style="padding:2px" onclick="go('register')">Back to registration</button></p>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <nav class="nav" aria-label="More">
+    <button data-view="home">Home</button>
+    <button data-view="track">Track order</button>
+  </nav>
+  <span class="fine">ollullo.com — beta smoke test · no real payments</span>
+</footer>
+
+<script>
+if (window.pdfjsLib) { pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; }
+
+var state = { fileName:'', total:0, core:0, free:0, rows:[], orderId:null, express:0, estimated:false, payMethod:'UPI', couponApplied:false, couponCode:'', couponFreePages:830, generatedCoupon:'' };
+
+function isUniversityEmail(email){
+  var e = (email || '').trim().toLowerCase();
+  var at = e.lastIndexOf('@');
+  if (at < 1) return false;
+  var domain = e.slice(at + 1);
+  if (!domain || domain.indexOf('.') < 0) return false;
+  var personal = ['gmail.com','googlemail.com','yahoo.com','yahoo.co.uk','yahoo.co.in','hotmail.com','hotmail.co.uk','outlook.com','live.com','msn.com','icloud.com','me.com','mac.com','aol.com','protonmail.com','proton.me','gmx.com','gmx.net','mail.com','yandex.com','yandex.ru','qq.com','163.com','rediffmail.com','inbox.com','zoho.com','fastmail.com'];
+  if (personal.indexOf(domain) > -1) return false;
+  if (/\.edu$/.test(domain)) return true;
+  if (/\.edu\.[a-z]{2,3}$/.test(domain)) return true;
+  if (/\.ac\.[a-z]{2,3}$/.test(domain)) return true;
+  if (/\.ac$/.test(domain)) return true;
+  if (domain.indexOf('university') > -1) return true;
+  if (domain.indexOf('college') > -1 && /\.edu/.test(domain)) return true;
+  if (/^(.+\.)?uni-[a-z]/.test(domain)) return true;
+  if (domain.indexOf('.uni.') > -1) return true;
+  if (/\.sch\.uk$/.test(domain)) return false;
+  return false;
+}
+var COUPON_PHRASE_PREFIX = 'FRIENDS4EVER+'; // Gen Z phrase prefix, from "friends for ever +"
+function randomTokenChar(){
+  var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no I, O, 0, 1 — avoids look-alike mix-ups
+  if (window.crypto && crypto.getRandomValues) {
+    var buf = new Uint8Array(1);
+    do { crypto.getRandomValues(buf); } while (buf[0] >= 256 - (256 % chars.length));
+    return chars.charAt(buf[0] % chars.length);
+  }
+  return chars.charAt(Math.floor(Math.random() * chars.length));
+}
+function randomTokenGroup(len){
+  var s = '';
+  for (var i = 0; i < len; i++) s += randomTokenChar();
+  return s;
+}
+function makeCouponCode(){
+  // Format: FRIENDS4EVER+XXXX-XXXX-XX — phrase prefix + tokenized segment generated
+  // fresh with a cryptographic random source at the moment the coupon is issued.
+  var tokenized = randomTokenGroup(4) + '-' + randomTokenGroup(4) + '-' + randomTokenGroup(2);
+  return COUPON_PHRASE_PREFIX + tokenized;
+}
+function normalizeCouponCode(raw){
+  return (raw || '').trim().toUpperCase().replace(/\s+/g, '');
+}
+function isValidCouponFormat(code){
+  return /^FRIENDS4EVER\+[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{2}$/.test(code);
+}
+function copyCouponCode(sourceId, feedbackId){
+  var el = document.getElementById(sourceId);
+  var fb = feedbackId ? document.getElementById(feedbackId) : null;
+  if (!el) return;
+  var code = el.textContent.trim();
+  function done(){
+    if (fb) { fb.style.display = 'block'; fb.textContent = '✓ Copied: ' + code + ' — share the full code with your one friend.'; }
+  }
+  function fallback(){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = code; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      done();
+    } catch(e) {
+      if (fb) { fb.style.display = 'block'; fb.textContent = 'Copy this code manually: ' + code; }
+    }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).then(done).catch(fallback);
+  } else { fallback(); }
+}
+function effectivePrice(core){
+  var freePages = state.couponApplied ? Math.min(830, core) : 0;
+  var billable = Math.max(0, core - freePages);
+  var perPage = billable * 0.01;
+  var total = billable === 0 ? 0 : Math.max(5, perPage);
+  return { freePages: freePages, billable: billable, perPage: perPage, total: total, baseWithoutCoupon: Math.max(5, core * 0.01) };
+}
+/* UPI flat 10% discount: the $5 minimum (and any coupon) apply BEFORE the discount.
+   Example: $5.00 base -> $0.50 discount -> $4.50 payable by UPI. $8.30 -> $7.47. */
+function upiDiscountFor(base){
+  var b = Math.round((base || 0) * 100) / 100;
+  if (b <= 0) return { base: 0, discount: 0, final: 0 };
+  var discount = Math.round(b * 0.10 * 100) / 100;
+  var final = Math.round((b - discount) * 100) / 100;
+  return { base: b, discount: discount, final: final };
+}
+function payableFor(base){
+  return state.payMethod === 'UPI' ? upiDiscountFor(base).final : Math.round((base || 0) * 100) / 100;
+}
+function discountSummaryHtml(base){
+  var d = upiDiscountFor(base);
+  if (d.base <= 0) return 'Total: <b>' + money(0) + '</b> — no charge<br>';
+  if (state.payMethod === 'UPI') {
+    return 'Total before discount: <b><s>' + money(d.base) + '</s></b><br>' +
+      'UPI discount (10%): <b>−' + money(d.discount) + '</b><br>' +
+      'Total to pay by UPI: <b>' + money(d.final) + '</b><br>';
+  }
+  return 'Total: <b>' + money(d.base) + '</b> (full price — no UPI discount on ' + escapeHtml(state.payMethod || '') + ')<br>' +
+    'Pay by UPI instead and pay <b>' + money(d.final) + '</b> (save ' + money(d.discount) + ').<br>';
+}
+function refreshPayTotalsBox(){
+  var box = document.getElementById('payTotalsBox');
+  if (!box) return;
+  var base;
+  if (state.rows.length) base = effectivePrice(state.core).total;
+  else {
+    var ctx = upiOrderContext();
+    base = ctx.baseTotal != null ? ctx.baseTotal : ctx.total;
+  }
+  box.innerHTML = '<b>Price summary — payment method: ' + escapeHtml(state.payMethod || 'UPI') + '</b><br>' + discountSummaryHtml(base);
+  var ct = document.getElementById('confPayableLine');
+  if (ct) ct.innerHTML = discountSummaryHtml(base);
+}
+function applyCoupon(){
+  var inp = document.getElementById('couponInput');
+  var msg = document.getElementById('couponMsg');
+  var code = normalizeCouponCode(inp.value);
+  if (inp.value !== code) inp.value = code;
+  if (!code) { msg.innerHTML = 'Please enter a coupon code first.'; return; }
+  var isGenerated = state.generatedCoupon && code === normalizeCouponCode(state.generatedCoupon);
+  if (isGenerated || isValidCouponFormat(code)) {
+    state.couponApplied = true; state.couponCode = code;
+    msg.innerHTML = '✅ <b>Coupon applied:</b> up to 830 core pages free on this order ($8.30). ' + (state.core > 830 ? 'You pay only for the ' + (state.core - 830) + ' core pages above 830.' : 'Your core pages are fully covered — $0.00 for this order.') + ' One friend, one order, core pages only.';
+    recalc();
+  } else {
+    state.couponApplied = false;
+    msg.innerHTML = 'That code was not recognised. Valid BOGO codes look like FRIENDS4EVER+X7K9-2QMP-8Z — paste the full code from your friend\u2019s result email.';
+  }
+}
+function confirmPaymentSetup(){
+  var el = document.getElementById('paySetupMsg');
+  el.style.display = 'block';
+  var base = state.rows.length ? effectivePrice(state.core).total : upiOrderContext().baseTotal;
+  var payable = payableFor(base);
+  el.textContent = state.payMethod === 'UPI'
+    ? '✓ Payment method set up (simulated): UPI — total ' + money(payable) + ' after the UPI discount (10%): −' + money(upiDiscountFor(base).discount) + ' off ' + money(base) + '. No money moved in this beta.'
+    : '✓ Payment method set up (simulated): ' + (state.payMethod || 'UPI') + ' — total ' + money(payable) + ' (full price; UPI discount does not apply). No money moved in this beta.';
+  try {
+    var saved = JSON.parse(sessionStorage.getItem('ollullo_last_order') || 'null');
+    if (saved) { saved.pay = state.payMethod; saved.basePrice = base; saved.price = payable; sessionStorage.setItem('ollullo_last_order', JSON.stringify(saved)); }
+  } catch(e){}
+}
+
+function go(name){
+  if (name === 'upload'){
+    document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
+    document.getElementById('view-home').classList.add('active');
+    document.querySelectorAll('.nav button').forEach(function(b){ b.classList.toggle('active', b.dataset.view===name); });
+    var t = document.getElementById('home-upload');
+    if (t) setTimeout(function(){ t.scrollIntoView({behavior:'smooth'}); }, 60);
+    return;
+  }
+  document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
+  document.getElementById('view-'+name).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(function(b){ b.classList.toggle('active', b.dataset.view===name); });
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.querySelectorAll('.nav button').forEach(function(b){ b.addEventListener('click', function(){ go(b.dataset.view); }); });
+
+function money(n){ return '$' + n.toFixed(2); }
+
+/* ---------- Classification ---------- */
+function classifyPages(texts){
+  var rows = [], mode = 'core'; // core | references | appendix
+  for (var i = 0; i < texts.length; i++){
+    var raw = texts[i] || '';
+    var t = raw.toLowerCase().replace(/\s+/g,' ').trim();
+    var words = t ? t.split(' ').length : 0;
+    var type = 'Core content', reason = 'Body / chapter content', charge = true;
+
+    var hasTOC = /table of contents/.test(t) || (/\bcontents\b/.test(t) && /\.{4,}/.test(raw));
+    var hasLOT = /list of (tables|figures|illustrations|abbreviations)/.test(t);
+    var hasAppendixHead = /(^| )appendix [a-z0-9ivx]+/.test(t) || /(^| )appendices( |$)/.test(t);
+    var hasRefHead = /(^| )(references|bibliography|works cited)( |$)/.test(t) && words < 900;
+    var hasAck = /(acknowledg(e)?ments?|declaration|dedication|declaration of authorship)/.test(t) && i < 12;
+    var hasAbstract = /^abstract( |$)/.test(t) && i < 8;
+
+    if (i === 0) { type='Title page'; reason='First page of the document'; charge=false; }
+    else if (words < 12) { type='Blank / separator'; reason = words===0 ? 'No extractable text on page' : 'Near-empty page ('+words+' words)'; charge=false; }
+    else if (hasTOC) { type='Table of contents'; reason='“Table of Contents” heading / dot leaders'; charge=false; mode='core'; }
+    else if (hasLOT) { type = t.indexOf('figure')>-1 ? 'List of figures' : 'List of tables'; reason='List heading detected'; charge=false; }
+    else if (hasAppendixHead) { type='Appendix'; reason='Appendix heading detected'; charge=false; mode='appendix'; }
+    else if (hasRefHead) { type='References'; reason='References / bibliography heading detected'; charge=false; mode='references'; }
+    else if (hasAck) { type='Declarations / acknowledgments'; reason='Declaration / acknowledgment wording in front matter'; charge=false; }
+    else if (hasAbstract) { type='Abstract (front matter)'; reason='Abstract heading in front matter — counted as standard in this beta'; charge=false; }
+    else if (mode === 'appendix') { type='Appendix'; reason='Continuation of appendix section'; charge=false; }
+    else if (mode === 'references') {
+      if (/^chapter [0-9ivx]+/.test(t) || / chapter [0-9]+ [a-z]/.test(t.slice(0,120))) { mode='core'; }
+      else { type='References'; reason='Continuation of references section'; charge=false; }
+    }
+    if (charge) { type='Core content'; }
+    rows.push({ page:i+1, type:type, reason:reason, charge:charge, words:words, snippet: raw.slice(0,90).replace(/\s+/g,' ') });
+  }
+  return rows;
+}
+
+function renderResults(){
+  var core = state.rows.filter(function(r){return r.charge;}).length;
+  state.core = core; state.free = state.rows.length - core; state.total = state.rows.length;
+  document.getElementById('statTotal').textContent = state.total;
+  document.getElementById('statCore').textContent = core;
+  document.getElementById('statFree').textContent = state.free;
+  var ep0 = effectivePrice(core);
+  document.getElementById('statPrice').textContent = money(ep0.total);
+  document.getElementById('statPriceNote').textContent = state.couponApplied ? 'with BOGO coupon' : ((core*0.01 < 5) ? 'minimum applies' : 'per-page price');
+  document.getElementById('fileMeta').textContent = state.fileName + ' • Counted locally in your browser • ' + new Date().toLocaleString() + (state.estimated ? ' • ESTIMATE at ~500 words/page — to be verified on the server' : '');
+  document.getElementById('estimateBanner').style.display = state.estimated ? 'block' : 'none';
+  document.getElementById('statTotalLabel').textContent = state.estimated ? 'Total pages (est.)' : 'Total pages';
+  renderTable('all'); recalc();
+  document.getElementById('results').style.display='block';
+  document.getElementById('s2').classList.add('on'); document.getElementById('s3').classList.add('on');
+  document.getElementById('results').scrollIntoView({behavior:'smooth'});
+}
+function renderTable(f){
+  var html='';
+  state.rows.forEach(function(r){
+    if (f==='core' && !r.charge) return;
+    if (f==='free' && r.charge) return;
+    html += '<tr><td><b>'+r.page+'</b></td><td><b>'+r.type+'</b><div class="small">'+escapeHtml(r.snippet)+'…</div></td><td>'+r.reason+'<div class="small">'+r.words+' words</div></td><td>'+(r.charge?'<span class="pill pill-core">$0.01</span>':'<span class="pill pill-free">Free</span>')+'</td></tr>';
+  });
+  document.getElementById('pageRows').innerHTML = html || '<tr><td colspan="4">No pages match this filter.</td></tr>';
+}
+function filterTable(f){ renderTable(f); }
+function escapeHtml(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+function recalc(){
+  var sel = document.getElementById('fTurn');
+  state.express = sel ? parseFloat(sel.value||'0') : 0;
+  if (!state.rows.length) return;
+  var ep = effectivePrice(state.core);
+  var perPage = state.core * 0.01;
+  var html =
+    escapeHtml(state.fileName || 'Your document') + '<br>' +
+    'Total: <b>' + state.total + '</b> &nbsp;•&nbsp; Core: <b>' + state.core + '</b> &nbsp;•&nbsp; Free: <b>' + state.free + '</b><br>' +
+    'Core pages × $0.01: <b>' + money(perPage) + '</b><br>';
+  if (state.couponApplied) {
+    html += 'BOGO coupon (' + escapeHtml(state.couponCode) + '): <b>− ' + ep.freePages + ' core pages free (' + money(ep.freePages * 0.01) + ')</b><br>' +
+      'Billable core pages after coupon: <b>' + ep.billable + '</b><br>' +
+      (ep.billable === 0 ? 'Coupon covers all core pages — <b>no charge</b><br>' : (ep.perPage < 5 ? 'Minimum charge on remaining pages: <b>' + money(5 - ep.perPage) + '</b><br>' : ''));
+  } else {
+    html += (perPage < 5 ? 'Minimum order charge applied: <b>' + money(5 - perPage) + '</b><br>' : '');
+  }
+  if (ep.total > 0 && state.payMethod === 'UPI') {
+    var ud = upiDiscountFor(ep.total);
+    html += 'Total before discount: <b><s>' + money(ud.base) + '</s></b><br>' +
+      'UPI discount (10%): <b>−' + money(ud.discount) + '</b><br>';
+  } else if (ep.total > 0) {
+    html += 'Total: <b>' + money(ep.total) + '</b> (full price for ' + escapeHtml(state.payMethod) + ')<br>';
+  }
+  html += 'Turnaround: <b>Standard</b><br>' +
+    '<span class="small">Payment is set up only after your order is confirmed, on the next screen. The total below is the UPI price when UPI is selected; Zelle, Cash App and PayPal pay the full total.</span>';
+  document.getElementById('summaryLines').innerHTML = html;
+  var payable = payableFor(ep.total);
+  document.getElementById('summaryTotal').textContent = money(payable);
+  document.getElementById('statPrice').textContent = money(payable);
+  var spn = document.getElementById('statPriceNote');
+  if (spn && ep.total > 0) spn.textContent = state.payMethod === 'UPI' ? 'with UPI −10%' : 'full price';
+  refreshPayTotalsBox();
+}
+
+function downloadCSV(){
+  var csv = 'Page,Classification,Chargeable,Reason,Words\n' + state.rows.map(function(r){ return [r.page, '"'+r.type+'"', r.charge?'Yes ($0.01)':'No (free)', '"'+r.reason+'"', r.words].join(','); }).join('\n');
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
+  a.download = 'ollullo-page-split.csv'; a.click();
+}
+
+/* ---------- File parsing ---------- */
+var drop = document.getElementById('dropZone');
+var input = document.getElementById('fileInput');
+drop.addEventListener('click', function(){ input.click(); });
+drop.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); input.click(); }});
+['dragover','dragenter'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add('drag'); }); });
+['dragleave','drop'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove('drag'); }); });
+drop.addEventListener('drop', function(e){ var f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f) handleFile(f); });
+input.addEventListener('change', function(){ if (input.files[0]) handleFile(input.files[0]); });
+
+function fileExt(name){ var m = /\.([a-z0-9]+)$/i.exec(name || ''); return m ? m[1].toLowerCase() : ''; }
+
+function handleFile(file){
+  var err = document.getElementById('parseError'); err.style.display='none';
+  var ext = fileExt(file.name);
+  if (['pdf','docx','rtf','txt'].indexOf(ext) < 0) {
+    err.textContent = (ext === 'doc')
+      ? 'That is an old-format Word .doc file, which cannot be read in the browser. Please open it in Word, Save As .docx, and try again.'
+      : 'That file type is not accepted here. Please choose a PDF, Word (.docx), RTF (.rtf), or plain text / Notepad (.txt) file.';
+    err.style.display='block'; return;
+  }
+  if (file.size > 30*1024*1024) { err.textContent = 'That file is over 30 MB. Please compress it or split it, then try again.'; err.style.display='block'; return; }
+  if (ext === 'pdf' && !window.pdfjsLib) { err.textContent = 'The PDF reader failed to load (network needed once for the library). Check your connection and reload.'; err.style.display='block'; return; }
+  if (ext === 'docx' && !window.mammoth) { err.textContent = 'The Word (.docx) reader failed to load (network needed once for the library), so this file cannot be counted in the browser right now. Check your connection and reload, or save the document as a PDF and upload that instead.'; err.style.display='block'; return; }
+  state.fileName = file.name;
+  state.estimated = (ext !== 'pdf');
+  document.getElementById('dropTitle').textContent = file.name + ' — ' + (file.size/1024/1024).toFixed(2) + ' MB';
+  document.getElementById('parseBox').style.display='block';
+  document.getElementById('results').style.display='none';
+  document.getElementById('confirmation').style.display='none';
+
+  if (ext === 'pdf') { parsePdfFile(file, err); return; }
+  if (ext === 'txt') {
+    file.text().then(function(text){ finishTextDoc(text, 'plain text'); }).catch(function(){ textDocError(err, 'plain text'); });
+    return;
+  }
+  if (ext === 'rtf') {
+    file.text().then(function(raw){ finishTextDoc(rtfToText(raw), 'RTF'); }).catch(function(){ textDocError(err, 'RTF'); });
+    return;
+  }
+  file.arrayBuffer().then(function(buf){
+    return mammoth.extractRawText({ arrayBuffer: buf });
+  }).then(function(res){
+    finishTextDoc(res.value || '', 'Word (.docx)');
+  }).catch(function(){ textDocError(err, 'Word (.docx)'); });
+}
+
+function textDocError(err, label){
+  err.textContent = 'We could not extract readable text from that ' + label + ' file in the browser, so it cannot be counted here. Please check the file is not corrupted or password-protected — or save it as a PDF and upload that instead.';
+  err.style.display='block';
+  document.getElementById('parseBox').style.display='none';
+}
+
+function parsePdfFile(file, err){
+  file.arrayBuffer().then(function(buf){
+    return pdfjsLib.getDocument({ data: buf }).promise;
+  }).then(function(pdf){
+    var total = pdf.numPages, texts = [], done = 0;
+    document.getElementById('parseStatus').textContent = 'Reading ' + total + ' pages…';
+    var chain = Promise.resolve();
+    var step = function(n){
+      chain = chain.then(function(){
+        return pdf.getPage(n).then(function(page){ return page.getTextContent(); }).then(function(tc){
+          var s = tc.items.map(function(it){ return it.str; }).join(' ');
+          texts[n-1] = s; done++;
+          document.getElementById('parseBar').style.width = Math.round(done/total*100) + '%';
+          document.getElementById('parseDetail').textContent = 'Page ' + done + ' of ' + total + ' extracted';
+          if (done === total){
+            state.rows = classifyPages(texts);
+            document.getElementById('parseStatus').textContent = 'Done — ' + total + ' pages classified.';
+            renderResults();
+          }
+        });
+      });
+    };
+    for (var i=1;i<=total;i++) step(i);
+    return chain;
+  }).catch(function(e){
+    err.textContent = 'Could not read that PDF (' + (e && e.message ? e.message : 'parse error') + '). If it is scanned images only, text extraction will be empty — try a text-based PDF.';
+    err.style.display='block';
+    document.getElementById('parseBox').style.display='none';
+  });
+}
+
+/* ---------- Word / RTF / text: estimate pages from extracted text ---------- */
+var WORDS_PER_PAGE = 500; // double-spaced academic pages
+
+function countWords(t){ var m = (t || '').trim().match(/\S+/g); return m ? m.length : 0; }
+
+function isHeadingPara(p){
+  var t = (p || '').trim().toLowerCase();
+  if (!t || t.length > 90) return false;
+  return /^table of contents/.test(t) || /^contents$/.test(t)
+    || /^list of (tables|figures|illustrations|abbreviations)/.test(t)
+    || /^appendi(x|ces)\b/.test(t)
+    || /^(references|bibliography|works cited)$/.test(t)
+    || /^chapter\s+[0-9ivx]+\b/.test(t) || /^chapter\s+(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/.test(t)
+    || /^(acknowledg|declaration|dedication)/.test(t) || /^abstract$/.test(t);
+}
+
+function chunkTextToPages(text, wpp){
+  var paras = (text || '').split(/\n+/).map(function(x){ return x.trim(); }).filter(function(x){ return x.length; });
+  var chunks = [], cur = [], curWords = 0;
+  paras.forEach(function(p){
+    var w = countWords(p);
+    if ((isHeadingPara(p) && cur.length) || (curWords >= wpp && cur.length)) { chunks.push(cur.join(' ')); cur = []; curWords = 0; }
+    cur.push(p); curWords += w;
+    if (curWords >= wpp * 1.6) { chunks.push(cur.join(' ')); cur = []; curWords = 0; }
+  });
+  if (cur.length) chunks.push(cur.join(' '));
+  return chunks.slice(0, 3000);
+}
+
+function finishTextDoc(text, label){
+  var err = document.getElementById('parseError');
+  var words = countWords(text);
+  document.getElementById('parseBar').style.width = '100%';
+  if (words < 20) { textDocError(err, label); return; }
+  var chunks = chunkTextToPages(text, WORDS_PER_PAGE);
+  state.rows = classifyPages(chunks);
+  document.getElementById('parseStatus').textContent = 'Done — ' + words.toLocaleString() + ' words extracted, estimated as ' + chunks.length + ' pages at ~' + WORDS_PER_PAGE + ' words per page.';
+  document.getElementById('parseDetail').textContent = 'Estimate only — verified on the server before review.';
+  renderResults();
+}
+
+function rtfToText(rtf){
+  var skip = {fonttbl:1,colortbl:1,stylesheet:1,info:1,pict:1,object:1,header:1,footer:1,footnote:1,annotation:1,generator:1,datastore:1,themedata:1,colorschememapping:1,latentstyles:1,listtable:1,listoverridetable:1,rsidtbl:1};
+  var out = '', i = 0, n = rtf.length;
+  while (i < n){
+    var c = rtf[i];
+    if (c === '{'){
+      var m = /^\{\\(\*\\|\\)?([a-zA-Z]+)/.exec(rtf.slice(i, i + 30));
+      if (m && skip[m[2]]){
+        var depth = 0;
+        while (i < n){ if (rtf[i] === '{') depth++; else if (rtf[i] === '}'){ depth--; if (!depth){ i++; break; } } i++; }
+        continue;
+      }
+      i++; continue;
+    }
+    if (c === '}'){ i++; continue; }
+    if (c === '\\'){
+      var mh = /^\\'([0-9a-fA-F]{2})/.exec(rtf.slice(i, i + 4));
+      if (mh){ out += String.fromCharCode(parseInt(mh[1], 16)); i += 4; continue; }
+      var mu = /^\\u(-?\d+)\??/.exec(rtf.slice(i, i + 10));
+      if (mu){ var code = parseInt(mu[1], 10); if (code < 0) code += 65536; out += String.fromCharCode(code); i += mu[0].length; continue; }
+      var mw = /^\\([a-zA-Z]+)(-?\d+)? ?/.exec(rtf.slice(i, i + 24));
+      if (mw){ if (mw[1] === 'par' || mw[1] === 'line') out += '\n'; else if (mw[1] === 'tab') out += ' '; i += mw[0].length; continue; }
+      i += 2; continue;
+    }
+    out += c; i++;
+  }
+  return out;
+}
+
+/* ---------- Demo data ---------- */
+function loadDemo(){
+  var texts = [];
+  texts.push('State University Doctoral Dissertation Submitted by A. Student 2026');
+  texts.push('Declaration I declare this work is my own. Acknowledgments I thank my committee and family for their support throughout this study.');
+  texts.push('Abstract This study examines how leadership storytelling shapes value delivery in regulated information systems, using a qualitative case study design.');
+  texts.push('Table of Contents Chapter One Introduction 1 Chapter Two Literature Review 24 Chapter Three Method 61 References 178 Appendices 196 ............');
+  texts.push('List of Tables Table 1 Participant Summary 44 Table 2 Coding Scheme 73 ............');
+  texts.push('List of Figures Figure 1 Conceptual Framework 18 Figure 2 Data Flow 88 ............');
+  for (var i=0;i<118;i++) texts.push('Chapter content page '+(i+1)+'. This page develops the argument with evidence, citations (Author, 2024), analysis of interview data, tables embedded in the body, interpretation of findings, and discussion linking back to the research question in sustained academic prose across multiple paragraphs.');
+  texts.push('References Author, A. (2024). Title of the cited work. Journal of Examples, 12(3), 100-120. https://doi.org/10.0000/example');
+  for (var j=0;j<9;j++) texts.push('References continued. Moreau, B. (2023). Another cited source in the bibliography list with full publication details, volume, pages and publisher information for the reference list.');
+  texts.push('Appendix A Interview Protocol The following questions were used in the semi-structured interviews conducted for this study, listed in full.');
+  for (var k=0;k<7;k++) texts.push('Appendix material continued. Survey instrument items, consent form text, and supplementary tables reproduced in full for the appendix section of the document.');
+  state.fileName = 'Demo-Thesis.pdf (simulated text — for flow testing)';
+  state.estimated = false;
+  state.rows = classifyPages(texts);
+  document.getElementById('parseBox').style.display='none';
+  document.getElementById('dropTitle').textContent = 'Demo thesis loaded — 142 pages simulated';
+  renderResults();
+}
+
+/* ---------- Order flow ---------- */
+function placeOrder(){
+  if (!signedIn || !account) { go('register'); return; }
+  var name = account.name;
+  var email = account.email;
+  var id = 'OLL-BETA-' + (1000 + Math.floor(Math.random()*9000));
+  state.orderId = id;
+  var ep = effectivePrice(state.core);
+  // No BOGO coupon is generated or shown at order time — it is earned only when
+  // the first review is completed, then issued automatically with the result email.
+  state.payMethod = 'UPI';
+  var payable0 = payableFor(ep.total);
+  try { sessionStorage.setItem('ollullo_last_order', JSON.stringify({id:id, name:name, email:email, total:state.total, core:state.core, free:state.free, price:payable0, basePrice:ep.total, file:state.fileName, pay:null, couponApplied:state.couponApplied, couponCode:state.couponCode, generatedCoupon:''})); } catch(e){}
+  document.getElementById('s4').classList.add('on');
+  document.getElementById('confirmation').style.display='block';
+  var psm = document.getElementById('paySetupMsg'); if (psm) psm.style.display = 'none';
+  document.querySelectorAll('.pay-opt').forEach(function(b){ b.classList.remove('on'); });
+  document.getElementById('payPanel').innerHTML = 'UPI is the main way to pay (panel above). Or pick Zelle, Cash App or PayPal here and pay to the details shown.';
+  refreshUpiPanel(); // regenerate the UPI QR for this order's discounted UPI total
+  if (state.rows.length) recalc();
+  document.getElementById('confTitle').textContent = 'Order confirmed — ' + id;
+  document.getElementById('confBody').textContent = 'Payment setup is unlocked below — it was not available during registration or upload. Beta: no payment taken, no file uploaded. Your report will be delivered by email only to your registered university email — check it below.';
+  document.getElementById('confDetails').innerHTML =
+    'Order ID: <b>'+id+'</b><br>Name: <b>'+escapeHtml(name)+'</b><br>Report goes to: <b>'+escapeHtml(email)+'</b> (email only)<br>Document: <b>'+escapeHtml(state.fileName)+'</b><br>Total: <b>'+state.total+'</b> • Core: <b>'+state.core+'</b> • Free: <b>'+state.free+'</b><br>Base total (test): <b>'+money(ep.total)+'</b> — $0.01 × '+state.core+' core pages'+(state.couponApplied ? ', BOGO coupon applied: '+ep.freePages+' core pages free, billable '+ep.billable : (state.core*0.01<5 && ep.total>0 ? ', $5.00 minimum applied' : ''))+'<br><span id="confPayableLine">'+discountSummaryHtml(ep.total)+'</span>Payment: <b>not set up yet — use the panel below</b><br>Status: <b>Confirmed — awaiting payment setup &amp; verified count</b><br><span class="small">Your BOGO friend coupon stays locked until this first review is completed; it arrives with your result email.</span>';
+  document.getElementById('trackInput').value = id;
+  document.getElementById('confirmation').scrollIntoView({behavior:'smooth'});
+}
+function resetFlow(){
+  document.getElementById('confirmation').style.display='none';
+  document.getElementById('results').style.display='none';
+  state.rows=[]; state.fileName=''; state.couponApplied=false; state.couponCode=''; state.generatedCoupon='';
+  var ci = document.getElementById('couponInput'); if (ci) ci.value='';
+  var cm = document.getElementById('couponMsg'); if (cm) cm.innerHTML='One coupon = up to <b>830 core pages free</b> ($8.30). Over 830, you pay only for the extra core pages.';
+  document.getElementById('dropTitle').textContent='Drop your doc here, or tap to choose';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---------- Tracking ---------- */
+function trackOrder(){
+  var id = (document.getElementById('trackInput').value||'').trim().toUpperCase();
+  var box = document.getElementById('trackResult');
+  var saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem('ollullo_last_order')||'null'); } catch(e){}
+  var isDemo = id==='OLL-BETA-1001';
+  var isSaved = saved && saved.id===id;
+  if (!id) { box.innerHTML='<p class="small">Enter an order ID above.</p>'; return; }
+  if (!isDemo && !isSaved) { box.innerHTML='<p class="small">No test order found for <b>'+escapeHtml(id)+'</b> in this browser session. Place a test order first, or try OLL-BETA-1001.</p>'; return; }
+  var label = isSaved ? (saved.file + ' • ' + saved.core + ' core pages • ' + money(saved.price) + (saved.pay ? ' • Payment: ' + saved.pay : ' • Payment: set up after confirmation')) : 'Demo dissertation • 118 core pages • $5.00 • Completed (demo)';
+  var isCompleted = isDemo; // demo order shows completed so the unlocked BOGO coupon is visible; a saved beta order shows in-review
+  box.innerHTML = '<p><b>'+escapeHtml(id)+'</b> — '+escapeHtml(label)+'</p>' +
+  '<ul class="timeline">' +
+  '<li><span class="dot">✓</span><div><b>Received</b><div class="small">Order and page count logged</div></div></li>' +
+  '<li><span class="dot">✓</span><div><b>Confirmed</b><div class="small">Payment setup unlocked at this step</div></div></li>' +
+  '<li><span class="dot">✓</span><div><b>Count verified</b><div class="small">Core vs. standard split confirmed</div></div></li>' +
+  '<li><span class="dot">✓</span><div><b>Payment — ' + escapeHtml(isSaved && saved.pay ? saved.pay : 'UPI (or Zelle / Cash App / PayPal)') + '</b><div class="small">Set up only after confirmation. Simulated in this beta — no cards, ever</div></div></li>' +
+  '<li><span class="dot">' + (isCompleted ? '✓' : '2') + '</span><div><b>All academic checks</b><div class="small">' + (isCompleted ? 'Complete' : 'Underway') + '</div></div></li>' +
+  '<li><span class="dot ' + (isCompleted ? '' : 'muted') + '">' + (isCompleted ? '✓' : '3') + '</span><div><b>Report delivered by email</b><div class="small">Sent only to the registered university email. Never shown or downloadable here.' + (isCompleted ? ' Your BOGO friend coupon was included in that email.' : '') + '</div></div></li></ul>';
+  var tc = document.getElementById('trackCoupon');
+  if (tc) {
+    if (isCompleted) {
+      var codeToShow = (isSaved && saved.generatedCoupon && isValidCouponFormat(normalizeCouponCode(saved.generatedCoupon))) ? normalizeCouponCode(saved.generatedCoupon) : (state.generatedCoupon && isValidCouponFormat(state.generatedCoupon) ? state.generatedCoupon : makeCouponCode());
+      state.generatedCoupon = codeToShow;
+      if (isSaved && saved) { try { saved.generatedCoupon = codeToShow; sessionStorage.setItem('ollullo_last_order', JSON.stringify(saved)); } catch(e){} }
+      tc.style.display = 'block';
+      tc.innerHTML = '<div style="border:2px solid var(--amber);border-radius:12px;padding:14px;background:var(--amber-bg)"><div class="kicker" style="color:#7a5a00">BOGO — auto-issued</div><h4 style="margin:6px 0 4px;font-size:18px">Your friend coupon: 830 core pages free</h4><p style="font-size:14px;margin:6px 0">Your first review is complete, so this coupon was <b>automatically issued — no claim step</b>. Give it to <b>one friend</b>, for <b>one order</b>, core pages only. In the live service it arrives only in your result email.</p><div style="background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center"><div class="small">FULL COUPON CODE</div><div id="trackCouponCodeDisplay" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:19px;font-weight:800;margin:6px 0;word-break:break-all">' + escapeHtml(codeToShow) + '</div><div class="small" style="margin:4px 0 10px"><b>FRIENDS4EVER+</b> is the phrase part • the part after the <b>+</b> is the tokenized code, randomly generated for this coupon only.</div><button type="button" class="btn btn-amber" style="min-height:44px" onclick="copyCouponCode(\'trackCouponCodeDisplay\',\'copyTrackCouponMsg\')">Copy full coupon code</button><p class="small" id="copyTrackCouponMsg" style="display:none;margin-top:8px;font-weight:700;color:var(--green)"></p></div></div>';
+    } else if (isSaved) {
+      tc.style.display = 'block';
+      tc.innerHTML = '<div style="border:1px dashed var(--amber);border-radius:12px;padding:14px;background:var(--amber-bg)"><div class="kicker" style="color:#7a5a00">BOGO — locked</div><h4 style="margin:6px 0 4px;font-size:18px">Friend coupon: 830 core pages free — not yet</h4><p style="font-size:14px;margin:6px 0">It unlocks automatically when your <b>first review is completed</b> and arrives with your result email. No code is shown while the order is in review.</p></div>';
+    } else { tc.style.display = 'none'; tc.innerHTML = ''; }
+  }
+}
+
+/* ---------- Registration, sign-in & mobile OTP (beta — in-page only, simulated) ---------- */
+var account = null;   // smoke-test account held ONLY in this page's memory; password never displayed back
+var signedIn = false;
+var otpCtx = null;    // { code, mode: 'register'|'signin', user }
+var otpSeconds = 0, otpTimerId = null;
+
+function digitsOnly(v){ return (v || '').replace(/\D/g, ''); }
+function showFormError(id, msg){ var e = document.getElementById(id); e.textContent = msg; e.style.display = 'block'; }
+function hideFormError(id){ document.getElementById(id).style.display = 'none'; }
+
+function refreshAuthUI(){
+  var gate = document.getElementById('authGate'), main = document.getElementById('uploadMain');
+  if (gate) gate.style.display = signedIn ? 'none' : 'block';
+  if (main) main.style.display = signedIn ? 'block' : 'none';
+  document.getElementById('navUser').style.display = signedIn ? 'flex' : 'none';
+  document.getElementById('heroAuth').style.display = signedIn ? 'none' : 'block';
+  var hu = document.getElementById('heroUser');
+  if (signedIn && account){
+    document.getElementById('navUserName').textContent = account.name;
+    hu.style.display = 'block';
+    hu.innerHTML = '✅ <b>Signed in as ' + escapeHtml(account.name) + '</b> (' + escapeHtml(account.email) + '). Upload is unlocked — your report will be emailed only to this registered university email.';
+    document.getElementById('signedInLine').innerHTML = 'Signed in as <b>' + escapeHtml(account.name) + '</b> • Report goes to <b>' + escapeHtml(account.email) + '</b> (email only)';
+    document.getElementById('coName').textContent = account.name;
+    document.getElementById('coEmail').textContent = account.email;
+  } else {
+    hu.style.display = 'none';
+  }
+}
+
+/* ---------- Cascading location pickers: Country → State / region → University ----------
+   Country comes first; each next dropdown stays disabled until the previous is chosen.
+   Changing country resets state + university; changing state resets university.
+   The university list ALWAYS ends with "Other — type it", which reveals a text field,
+   so no student is ever blocked by a missing institution. The university-email check
+   above stays the real gate — the picked institution never replaces it. */
+var GEO_COUNTRIES = ['United States','India','Canada','Afghanistan','Albania','Algeria','Andorra','Angola','Antigua and Barbuda','Argentina','Armenia','Australia','Austria','Azerbaijan','Bahamas','Bahrain','Bangladesh','Barbados','Belarus','Belgium','Belize','Benin','Bhutan','Bolivia','Bosnia and Herzegovina','Botswana','Brazil','Brunei','Bulgaria','Burkina Faso','Burundi','Cambodia','Cameroon','Cape Verde','Central African Republic','Chad','Chile','China','Colombia','Comoros','Congo','Costa Rica','Croatia','Cuba','Cyprus','Czech Republic','DR Congo','Denmark','Djibouti','Dominica','Dominican Republic','Ecuador','Egypt','El Salvador','Equatorial Guinea','Eritrea','Estonia','Eswatini','Ethiopia','Fiji','Finland','France','Gabon','Gambia','Georgia','Germany','Ghana','Greece','Grenada','Guatemala','Guinea','Guinea-Bissau','Guyana','Haiti','Honduras','Hungary','Iceland','Indonesia','Iran','Iraq','Ireland','Israel','Italy','Ivory Coast','Jamaica','Japan','Jordan','Kazakhstan','Kenya','Kiribati','Kosovo','Kuwait','Kyrgyzstan','Laos','Latvia','Lebanon','Lesotho','Liberia','Libya','Liechtenstein','Lithuania','Luxembourg','Madagascar','Malawi','Malaysia','Maldives','Mali','Malta','Marshall Islands','Mauritania','Mauritius','Mexico','Micronesia','Moldova','Monaco','Mongolia','Montenegro','Morocco','Mozambique','Myanmar','Namibia','Nauru','Nepal','Netherlands','New Zealand','Nicaragua','Niger','Nigeria','North Korea','North Macedonia','Norway','Oman','Pakistan','Palau','Palestine','Panama','Papua New Guinea','Paraguay','Peru','Philippines','Poland','Portugal','Qatar','Romania','Russia','Rwanda','Saint Kitts and Nevis','Saint Lucia','Saint Vincent and the Grenadines','Samoa','San Marino','Sao Tome and Principe','Saudi Arabia','Senegal','Serbia','Seychelles','Sierra Leone','Singapore','Slovakia','Slovenia','Solomon Islands','Somalia','South Africa','South Korea','South Sudan','Spain','Sri Lanka','Sudan','Suriname','Sweden','Switzerland','Syria','Taiwan','Tajikistan','Tanzania','Thailand','Timor-Leste','Togo','Tonga','Trinidad and Tobago','Tunisia','Turkey','Turkmenistan','Tuvalu','Uganda','Ukraine','United Arab Emirates','United Kingdom','Uruguay','Uzbekistan','Vanuatu','Vatican City','Venezuela','Vietnam','Yemen','Zambia','Zimbabwe'];
+var GEO_STATES = {
+  'United States': ['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','District of Columbia','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming'],
+  'India': ['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Andaman and Nicobar Islands','Chandigarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Jammu and Kashmir','Ladakh','Lakshadweep','Puducherry'],
+  'Canada': ['Alberta','British Columbia','Manitoba','New Brunswick','Newfoundland and Labrador','Northwest Territories','Nova Scotia','Nunavut','Ontario','Prince Edward Island','Quebec','Saskatchewan','Yukon']
+};
+var GEO_UNIS = {
+  'United States|Alabama': ['University of Alabama','Auburn University','University of Alabama at Birmingham'],
+  'United States|Alaska': ['University of Alaska Fairbanks','University of Alaska Anchorage'],
+  'United States|Arizona': ['Arizona State University','University of Arizona','Northern Arizona University'],
+  'United States|Arkansas': ['University of Arkansas','Arkansas State University'],
+  'United States|California': ['Stanford University','University of California, Berkeley','University of California, Los Angeles','University of California, San Diego','University of California, Irvine','University of California, Davis','University of Southern California','San Jose State University','San Diego State University'],
+  'United States|Colorado': ['University of Colorado Boulder','Colorado State University','University of Denver'],
+  'United States|Connecticut': ['Yale University','University of Connecticut'],
+  'United States|Delaware': ['University of Delaware'],
+  'United States|District of Columbia': ['Georgetown University','George Washington University','American University','Howard University'],
+  'United States|Florida': ['University of Florida','Florida State University','University of South Florida','University of Central Florida','University of Miami','Florida International University'],
+  'United States|Georgia': ['University of Georgia','Georgia Institute of Technology','Georgia State University','Emory University','Kennesaw State University'],
+  'United States|Hawaii': ['University of Hawaii at Manoa'],
+  'United States|Idaho': ['Boise State University','University of Idaho'],
+  'United States|Illinois': ['University of Illinois Urbana-Champaign','University of Chicago','Northwestern University','Illinois State University','University of Illinois Chicago'],
+  'United States|Indiana': ['Indiana University Bloomington','Purdue University','University of Notre Dame'],
+  'United States|Iowa': ['University of Iowa','Iowa State University'],
+  'United States|Kansas': ['University of Kansas','Kansas State University'],
+  'United States|Kentucky': ['University of Kentucky','University of Louisville'],
+  'United States|Louisiana': ['Louisiana State University','Tulane University'],
+  'United States|Maine': ['University of Maine'],
+  'United States|Maryland': ['University of Maryland, College Park','Johns Hopkins University','University of Maryland, Baltimore County'],
+  'United States|Massachusetts': ['Harvard University','Massachusetts Institute of Technology','Boston University','Northeastern University','University of Massachusetts Amherst'],
+  'United States|Michigan': ['University of Michigan','Michigan State University','Wayne State University'],
+  'United States|Minnesota': ['University of Minnesota Twin Cities','Minnesota State University, Mankato'],
+  'United States|Mississippi': ['University of Mississippi','Mississippi State University'],
+  'United States|Missouri': ['University of Missouri','Washington University in St. Louis','Missouri State University'],
+  'United States|Montana': ['Montana State University','University of Montana'],
+  'United States|Nebraska': ['University of Nebraska-Lincoln'],
+  'United States|Nevada': ['University of Nevada, Las Vegas','University of Nevada, Reno'],
+  'United States|New Hampshire': ['University of New Hampshire','Dartmouth College'],
+  'United States|New Jersey': ['Rutgers University','Princeton University','New Jersey Institute of Technology'],
+  'United States|New Mexico': ['University of New Mexico','New Mexico State University'],
+  'United States|New York': ['Columbia University','New York University','Cornell University','Stony Brook University (SUNY)','University at Buffalo (SUNY)','City University of New York (CUNY)','Syracuse University','University of Rochester'],
+  'United States|North Carolina': ['Duke University','University of North Carolina at Chapel Hill','North Carolina State University','University of North Carolina at Charlotte'],
+  'United States|North Dakota': ['North Dakota State University','University of North Dakota'],
+  'United States|Ohio': ['Ohio State University','University of Cincinnati','Ohio University','Case Western Reserve University','Kent State University'],
+  'United States|Oklahoma': ['University of Oklahoma','Oklahoma State University'],
+  'United States|Oregon': ['University of Oregon','Oregon State University','Portland State University'],
+  'United States|Pennsylvania': ['University of Pennsylvania','Pennsylvania State University','University of Pittsburgh','Carnegie Mellon University','Temple University','Drexel University'],
+  'United States|Rhode Island': ['Brown University','University of Rhode Island'],
+  'United States|South Carolina': ['University of South Carolina','Clemson University'],
+  'United States|South Dakota': ['South Dakota State University','University of South Dakota'],
+  'United States|Tennessee': ['Vanderbilt University','University of Tennessee, Knoxville','University of Memphis'],
+  'United States|Texas': ['University of Texas at Austin','Texas A&M University','University of Houston','Texas Tech University','University of Texas at Dallas','Rice University','University of North Texas'],
+  'United States|Utah': ['University of Utah','Brigham Young University','Utah State University'],
+  'United States|Vermont': ['University of Vermont'],
+  'United States|Virginia': ['University of Virginia','Virginia Tech','Virginia Commonwealth University','George Mason University'],
+  'United States|Washington': ['University of Washington','Washington State University','Seattle University'],
+  'United States|West Virginia': ['West Virginia University'],
+  'United States|Wisconsin': ['University of Wisconsin-Madison','Marquette University'],
+  'United States|Wyoming': ['University of Wyoming'],
+  'India|Andhra Pradesh': ['Andhra University','GITAM (Deemed to be University)','KL University','Sri Venkateswara University'],
+  'India|Assam': ['Gauhati University','Indian Institute of Technology Guwahati','Assam University'],
+  'India|Bihar': ['Patna University','Nalanda University'],
+  'India|Delhi': ['University of Delhi','Indian Institute of Technology Delhi','Jawaharlal Nehru University','Jamia Millia Islamia','Guru Gobind Singh Indraprastha University'],
+  'India|Gujarat': ['Gujarat University','Maharaja Sayajirao University of Baroda','Indian Institute of Technology Gandhinagar'],
+  'India|Haryana': ['Kurukshetra University','Maharshi Dayanand University'],
+  'India|Karnataka': ['Indian Institute of Science Bengaluru','Bangalore University','Christ University','Manipal Academy of Higher Education','Visvesvaraya Technological University'],
+  'India|Kerala': ['University of Kerala','Cochin University of Science and Technology','Mahatma Gandhi University'],
+  'India|Madhya Pradesh': ['Devi Ahilya Vishwavidyalaya','Indian Institute of Technology Indore'],
+  'India|Maharashtra': ['University of Mumbai','Indian Institute of Technology Bombay','Savitribai Phule Pune University','Symbiosis International University'],
+  'India|Odisha': ['Utkal University','National Institute of Technology Rourkela'],
+  'India|Punjab': ['Panjab University','Guru Nanak Dev University','Lovely Professional University'],
+  'India|Rajasthan': ['University of Rajasthan','Birla Institute of Technology and Science, Pilani'],
+  'India|Tamil Nadu': ['Anna University','University of Madras','Indian Institute of Technology Madras','Vellore Institute of Technology','SRM Institute of Science and Technology'],
+  'India|Telangana': ['University of Hyderabad','Osmania University','Indian Institute of Technology Hyderabad','Jawaharlal Nehru Technological University Hyderabad'],
+  'India|Uttar Pradesh': ['University of Lucknow','Indian Institute of Technology Kanpur','Banaras Hindu University','Aligarh Muslim University'],
+  'India|West Bengal': ['University of Calcutta','Jadavpur University','Indian Institute of Technology Kharagpur'],
+  'Canada|Alberta': ['University of Alberta','University of Calgary','MacEwan University'],
+  'Canada|British Columbia': ['University of British Columbia','Simon Fraser University','University of Victoria'],
+  'Canada|Manitoba': ['University of Manitoba','University of Winnipeg'],
+  'Canada|New Brunswick': ['University of New Brunswick','University of Moncton'],
+  'Canada|Newfoundland and Labrador': ['Memorial University of Newfoundland'],
+  'Canada|Nova Scotia': ['Dalhousie University','Saint Mary\u2019s University'],
+  'Canada|Ontario': ['University of Toronto','York University','University of Waterloo','McMaster University','Western University','Queen\u2019s University','University of Ottawa','Toronto Metropolitan University','Carleton University'],
+  'Canada|Prince Edward Island': ['University of Prince Edward Island'],
+  'Canada|Quebec': ['McGill University','Universit\u00e9 de Montr\u00e9al','Concordia University','Universit\u00e9 Laval'],
+  'Canada|Saskatchewan': ['University of Saskatchewan','University of Regina']
+};
+function geoOptions(items, placeholder){
+  var html = '<option value="">' + placeholder + '</option>';
+  items.forEach(function(it){ html += '<option value="' + escapeHtml(it) + '">' + escapeHtml(it) + '</option>'; });
+  return html;
+}
+function initGeoDropdowns(){
+  document.getElementById('rCountry').innerHTML = geoOptions(GEO_COUNTRIES, 'Select country');
+}
+function resetUniversityPicker(){
+  var un = document.getElementById('rUniversitySel');
+  un.innerHTML = '<option value="">Select university</option>';
+  un.disabled = true;
+  document.getElementById('rUniversityOtherWrap').style.display = 'none';
+  document.getElementById('rUniversityOther').value = '';
+}
+function onCountryChange(){
+  var country = document.getElementById('rCountry').value;
+  var st = document.getElementById('rState');
+  resetUniversityPicker(); // changing country resets university
+  if (!country){ st.innerHTML = '<option value="">Select state</option>'; st.disabled = true; return; } // and state
+  var states = GEO_STATES[country];
+  if (states && states.length) { st.innerHTML = geoOptions(states, 'Select state'); }
+  else { st.innerHTML = '<option value="__na__">Not applicable</option>'; }
+  st.disabled = false;
+}
+function onStateChange(){
+  var country = document.getElementById('rCountry').value;
+  var region = document.getElementById('rState').value;
+  var un = document.getElementById('rUniversitySel');
+  resetUniversityPicker(); // changing state resets university
+  if (!region) return;
+  var list = GEO_UNIS[country + '|' + region] || [];
+  var html = '<option value="">Select university</option>';
+  list.forEach(function(u){ html += '<option value="' + escapeHtml(u) + '">' + escapeHtml(u) + '</option>'; });
+  html += '<option value="__other__">Other — type it</option>'; // always last — nobody is blocked
+  un.innerHTML = html;
+  un.disabled = false;
+}
+function onUniversityChange(){
+  var un = document.getElementById('rUniversitySel');
+  var isOther = un.value === '__other__';
+  document.getElementById('rUniversityOtherWrap').style.display = isOther ? 'block' : 'none';
+  if (isOther) document.getElementById('rUniversityOther').focus();
+}
+
+function startRegistration(){
+  hideFormError('regError');
+  var name = document.getElementById('rName').value.trim();
+  var email = document.getElementById('rEmail').value.trim();
+  var mobile = document.getElementById('rMobile').value.trim();
+  var pw = document.getElementById('rPassword').value;
+  var country = document.getElementById('rCountry').value;
+  var region = document.getElementById('rState').value;
+  var uniSel = document.getElementById('rUniversitySel').value;
+  var uni = uniSel === '__other__' ? document.getElementById('rUniversityOther').value.trim() : uniSel;
+  var level = document.getElementById('rLevel').value;
+  if (name.length < 2) { showFormError('regError', 'Please enter your full name.'); return; }
+  if (email.indexOf('@') < 1 || email.indexOf('.') < 0) { showFormError('regError', 'Please enter a valid university email address. A university email is required: use your university email address (for example, name@university.edu). Personal email addresses are not accepted. Your report is delivered only to your registered university email address.'); return; }
+  if (!isUniversityEmail(email)) { showFormError('regError', 'University email required: this email is not a university email address. Registration is accepted only with a university email address — a .edu address or a recognizable university domain (for example, name@university.edu, name@ox.ac.uk, or name@university.edu.au). Personal email addresses such as gmail.com, yahoo.com, hotmail.com, outlook.com, and icloud.com are not accepted. Please enter your university email address. Your report will be delivered only to that university email address.'); return; }
+  if (digitsOnly(mobile).length < 7) { showFormError('regError', 'Please enter a valid mobile number — your account is only activated after it is verified with a one-time code.'); return; }
+  if (pw.length < 6) { showFormError('regError', 'Please choose a password of at least 6 characters.'); return; }
+  if (!country) { showFormError('regError', 'Please select your country from the Country dropdown.'); return; }
+  if (!region) { showFormError('regError', 'Please select your state / region from the dropdown — it appears after you pick a country.'); return; }
+  if (!uniSel) { showFormError('regError', 'Please select your university / institution from the dropdown. If it is not listed, choose "Other — type it" and enter its name.'); return; }
+  if (uniSel === '__other__' && uni.length < 2) { showFormError('regError', 'Please type the name of your university / institution in the text field.'); return; }
+  sendOtp('register', { name:name, email:email, mobile:mobile, country:country, state:(region === '__na__' ? '' : region), university:uni, level:level, password:pw });
+}
+
+function sendOtp(mode, user){
+  var code = String(Math.floor(100000 + Math.random() * 900000));
+  otpCtx = { code: code, mode: mode, user: user };
+  document.getElementById('otpTestCode').textContent = code;
+  document.getElementById('otpMobileLabel').textContent = user.mobile;
+  document.getElementById('otpIntro').textContent = 'Enter the 6-digit code for ' + user.mobile + '.';
+  document.getElementById('otpModeLabel').textContent = mode === 'register' ? 'Verifying mobile for registration' : 'Verifying mobile for sign-in';
+  document.getElementById('otpInput').value = '';
+  hideFormError('otpError');
+  document.getElementById('otpInput').style.borderColor = 'var(--line)';
+  startResendTimer();
+  go('otp');
+  setTimeout(function(){ document.getElementById('otpInput').focus(); }, 350);
+}
+
+function startResendTimer(){
+  otpSeconds = 30;
+  var btn = document.getElementById('resendBtn');
+  btn.disabled = true; btn.textContent = 'Resend code in 30s';
+  if (otpTimerId) clearInterval(otpTimerId);
+  otpTimerId = setInterval(function(){
+    otpSeconds--;
+    if (otpSeconds <= 0){ clearInterval(otpTimerId); otpTimerId = null; btn.disabled = false; btn.textContent = 'Resend code'; }
+    else { btn.textContent = 'Resend code in ' + otpSeconds + 's'; }
+  }, 1000);
+}
+
+function resendOtp(){
+  if (!otpCtx) return;
+  otpCtx.code = String(Math.floor(100000 + Math.random() * 900000));
+  document.getElementById('otpTestCode').textContent = otpCtx.code;
+  document.getElementById('otpInput').value = '';
+  hideFormError('otpError');
+  document.getElementById('otpInput').style.borderColor = 'var(--line)';
+  startResendTimer();
+}
+
+function verifyOtp(){
+  if (!otpCtx) { go('register'); return; }
+  var entered = document.getElementById('otpInput').value.trim();
+  if (entered !== otpCtx.code){
+    var e = document.getElementById('otpError');
+    e.textContent = '✗ That code doesn\u2019t match — check the digits and try again, or resend a new code. (Beta: the correct test code is shown on this screen; no SMS was really sent.)';
+    e.style.display = 'block';
+    document.getElementById('otpInput').style.borderColor = 'var(--red)';
+    return;
+  }
+  if (otpTimerId){ clearInterval(otpTimerId); otpTimerId = null; }
+  if (otpCtx.mode === 'register') { account = otpCtx.user; }
+  otpCtx = null;
+  signedIn = true;
+  refreshAuthUI();
+  go('upload');
+}
+
+function signInWithPassword(){
+  hideFormError('siError');
+  var email = document.getElementById('siEmail').value.trim();
+  var pw = document.getElementById('siPassword').value;
+  if (!account) { showFormError('siError', 'No beta account exists in this browser session yet — accounts live only inside this page for the smoke test. Please register first.'); return; }
+  if (email.toLowerCase() !== account.email.toLowerCase()) { showFormError('siError', 'That email doesn\u2019t match the registered account in this session. Check it, or register a new beta account.'); return; }
+  if (pw !== account.password) { showFormError('siError', 'That password doesn\u2019t match. Try again, or sign in with a mobile one-time code below.'); return; }
+  signedIn = true;
+  refreshAuthUI();
+  go('upload');
+}
+
+function startSigninOtp(){
+  hideFormError('siError');
+  var mobile = document.getElementById('siMobile').value.trim();
+  if (!account) { showFormError('siError', 'No beta account exists in this browser session yet — please register first, then you can sign in with a mobile code.'); return; }
+  if (digitsOnly(mobile) !== digitsOnly(account.mobile)) { showFormError('siError', 'That mobile number doesn\u2019t match the registered account in this session.'); return; }
+  sendOtp('signin', account);
+}
+
+function signOut(){
+  signedIn = false;
+  refreshAuthUI();
+  go('home');
+}
+
+/* ---------- Payment: UPI primary (one QR, any UPI app); Zelle / Cash App / PayPal alternatives — simulated in beta; no cards ---------- */
+var PAY_INSTRUCTIONS = {
+  'PayPal': '<b>PayPal:</b> send the total to our PayPal — <b>[set at go-live: PayPal email / paypal.me link]</b>. Put your order ID in the payment note so we can match it.',
+  'Cash App': '<b>Cash App:</b> send the total to our $cashtag — <b>[set at go-live: $cashtag]</b>. Put your order ID in the \u201CFor\u201D note so we can match it.',
+  'Zelle': '<b>Zelle:</b> send the total via Zelle to <b>[set at go-live: Zelle email or phone]</b>. Put your order ID in the memo so we can match it.'
+};
+/* UPI (India) — placeholder payee + EXAMPLE conversion rate for the smoke test only.
+   The payee UPI ID / VPA below is a labeled placeholder, NOT a real VPA; the real one
+   goes in at go-live. The rate is an example for the beta — the live build converts at
+   the day's rate. UPI is INR-only, so the INR amount is what UPI actually charges. */
+var UPI_PAYEE_ID = 'set-at-go-live@upi'; // PLACEHOLDER — replace with the real UPI ID / VPA at go-live
+var UPI_PAYEE_NAME = 'Ollullo';
+var BETA_USD_INR_RATE = 83.50; // EXAMPLE RATE for this smoke test only — not a live rate
+function upiOrderContext(){
+  var baseTotal = null, oid = state.orderId || '';
+  if (state.rows.length) baseTotal = effectivePrice(state.core).total;
+  if (baseTotal === null || !oid) {
+    try {
+      var saved = JSON.parse(sessionStorage.getItem('ollullo_last_order') || 'null');
+      if (saved) {
+        if (baseTotal === null) baseTotal = (saved.basePrice != null ? saved.basePrice : saved.price);
+        if (!oid) oid = saved.id;
+      }
+    } catch(e){}
+  }
+  if (baseTotal === null) baseTotal = 5;
+  if (!oid) oid = 'OLL-BETA-XXXX';
+  // total = base (before discount) for backwards compatibility; discounted fields are explicit.
+  return { total: baseTotal, baseTotal: baseTotal, oid: oid };
+}
+function buildUpiLink(){
+  var ctx = upiOrderContext();
+  var d = upiDiscountFor(ctx.baseTotal);
+  var discountedUsd = d.final; // UPI always charges the discounted total
+  var inr = Math.round(discountedUsd * BETA_USD_INR_RATE * 100) / 100;
+  var link = 'upi://pay?pa=' + encodeURIComponent(UPI_PAYEE_ID)
+    + '&pn=' + encodeURIComponent(UPI_PAYEE_NAME)
+    + '&am=' + inr.toFixed(2)
+    + '&cu=INR'
+    + '&tn=' + encodeURIComponent('Ollullo review ' + ctx.oid)
+    + '&tr=' + encodeURIComponent(ctx.oid);
+  return { link: link, inr: inr, total: discountedUsd, baseTotal: d.base, discount: d.discount, discountedTotal: discountedUsd, oid: ctx.oid };
+}
+function buildUpiPanel(){
+  var u = buildUpiLink();
+  return '<span class="pill" style="background:var(--amber);color:#4d3800">UPI −10%</span> <b>UPI — flat 10% discount</b><br>'
+    + 'Total before discount: <b><s>' + money(u.baseTotal) + ' USD</s></b><br>'
+    + 'UPI discount (10%): <b>−' + money(u.discount) + ' USD</b><br>'
+    + '<b>UPI:</b> pay <b>' + money(u.discountedTotal) + ' USD</b> = <b>\u20B9' + u.inr.toFixed(2) + ' INR</b> to UPI ID <b>[set at go-live]</b>.'
+    + '<div style="margin-top:8px"><button type="button" class="btn btn-primary" style="min-height:44px" onclick="selectPay(\'UPI\')">Pay with UPI — save 10%</button> <span class="small" id="upiSelectedNote">' + (state.payMethod === 'UPI' ? 'UPI is selected — the discounted total above applies.' : 'UPI is not currently selected — select it to apply the discounted total.') + '</span></div>'
+    + '<div style="margin-top:6px">UPI is INR-only. The INR figure is converted at the day\u2019s rate and <b>the INR amount is what UPI charges</b>. Beta: converted at an <b>example rate of \u20B9' + BETA_USD_INR_RATE.toFixed(2) + ' = $1</b> for this smoke test — not a live rate.</div>'
+    + '<div class="upi-qr-wrap" style="margin-top:8px"><div class="upi-qr"><div id="upiQrCode"></div></div><div class="small" style="text-align:center">Scan with any UPI app — GPay, PhonePe, Paytm, any of them. One QR works for all.</div></div>'
+    + '<div class="upi-appbtn" style="margin-top:12px;text-align:center"><a class="btn btn-primary" href="' + u.link + '">Pay with a UPI app</a><div class="small" style="margin-top:6px">On your phone? Tap to open your UPI app with the amount and your order ID filled in.</div></div>'
+    + '<div class="notice" style="margin-top:12px"><b>TEST QR — placeholder UPI ID [set at go-live]. Do not send real money to this test code.</b> A placeholder UPI ID does not resolve to a real account — this QR becomes live only when the owner\u2019s real UPI ID is set at go-live.</div>'
+    + '<div class="small" style="margin-top:10px;word-break:break-all">Payment link encoded in this QR: <b>' + escapeHtml(u.link) + '</b></div>'
+    + '<div style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px">UPI has no automatic confirmation on a plain link, so after paying, enter your <b>UTR / transaction ID</b> here for verification:'
+    + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input id="upiUtr" placeholder="UTR / transaction ID from your UPI app" style="flex:1;min-width:200px"><button type="button" class="btn btn-ghost" onclick="submitUtr()">Save UTR</button></div>'
+    + '<p class="small" id="upiUtrMsg" style="display:none;margin-top:6px;font-weight:700;color:var(--green)"></p></div>';
+}
+function submitUtr(){
+  var v = (document.getElementById('upiUtr').value || '').trim();
+  var msg = document.getElementById('upiUtrMsg');
+  msg.style.display = 'block';
+  if (v.length < 6) { msg.style.color = 'var(--red)'; msg.textContent = 'Please enter the UTR / transaction ID shown in your UPI app after paying.'; return; }
+  msg.style.color = 'var(--green)';
+  msg.textContent = '\u2713 UTR saved (simulated): ' + v + ' — we match it against the incoming payment to verify your order.';
+}
+function renderUpiQr(link){
+  var el = document.getElementById('upiQrCode');
+  if (!el) return;
+  el.innerHTML = '';
+  if (window.QRCode) {
+    try { new QRCode(el, { text: link, width: 188, height: 188, correctLevel: QRCode.CorrectLevel.M }); return; } catch(e){}
+  }
+  el.innerHTML = '<span class="small">QR code<br>[QR library could not load —<br>the payment link below still works]</span>';
+}
+function refreshUpiPanel(){
+  var panel = document.getElementById('upiPanel');
+  if (!panel) return;
+  panel.innerHTML = buildUpiPanel();
+  renderUpiQr(buildUpiLink().link); // QR encodes the discounted UPI total for the current order
+  refreshPayTotalsBox();
+}
+function selectPay(m){
+  state.payMethod = m;
+  document.querySelectorAll('.pay-opt').forEach(function(b){ b.classList.toggle('on', b.dataset.pay === m); });
+  if (m === 'UPI') {
+    document.getElementById('payPanel').innerHTML = 'UPI is the main way to pay (panel above). Or pick Zelle, Cash App or PayPal here and pay to the details shown.';
+  } else {
+    document.getElementById('payPanel').innerHTML = PAY_INSTRUCTIONS[m] + '<div style="margin-top:6px">Full total applies to ' + escapeHtml(m) + ' — the 10% discount is for UPI payments only.</div>';
+  }
+  // Regenerate every amount shown for the newly selected method.
+  refreshUpiPanel();
+  if (state.rows.length) recalc(); else refreshPayTotalsBox();
+  refreshPayTotalsBox();
+  try {
+    var saved = JSON.parse(sessionStorage.getItem('ollullo_last_order') || 'null');
+    if (saved) {
+      var base = saved.basePrice != null ? saved.basePrice : (state.rows.length ? effectivePrice(state.core).total : saved.price);
+      saved.basePrice = base;
+      saved.price = payableFor(base);
+      saved.pay = m;
+      sessionStorage.setItem('ollullo_last_order', JSON.stringify(saved));
+    }
+  } catch(e){}
+  var psm = document.getElementById('paySetupMsg'); if (psm) psm.style.display = 'none';
+}
+
+refreshAuthUI();
+refreshUpiPanel();
+initGeoDropdowns();
+</script>
+</body>
+</html>
