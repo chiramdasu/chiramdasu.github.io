@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cherry Labz — Apps</title>
+<meta name="description" content="Featured products from Cherry Labz: vaulty, HopGuard, Hello Doctor, Mega Audit, Carsmic, UBEx Sales App, and CalTimesheet — every app built and tested.">
+<meta property="og:title" content="Cherry Labz — Apps">
+<meta property="og:description" content="Featured products from Cherry Labz. Receipt scanning, Bluetooth safety, dissertation tools, audits, car relocation, sales, and timesheets.">
+<meta property="og:image" content="https://chiramdasu.github.io/apps-img/vaulty.png">
+<meta property="og:url" content="https://chiramdasu.github.io/apps.html">
+<link rel="icon" href="profile.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #ecfeff;
+    min-height: 100vh;
+    background:
+      radial-gradient(600px 400px at 15% -5%, rgba(8,145,178,.45), transparent 60%),
+      radial-gradient(700px 500px at 90% 10%, rgba(251,191,36,.14), transparent 55%),
+      radial-gradient(800px 600px at 50% 110%, rgba(8,145,178,.30), transparent 60%),
+      linear-gradient(165deg, #063a5e 0%, #042a47 55%, #032238 100%);
+    background-attachment: fixed;
+    padding: 44px 18px 34px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 34px; animation: rise .5s ease both; }
+  h1 { font-size: clamp(30px, 5vw, 42px); font-weight: 800; letter-spacing: -.02em; }
+  h1 .gold { color: #fbbf24; }
+  .tagline { color: #fbbf24; font-weight: 600; font-size: 16px; margin-top: 8px; letter-spacing: .02em; }
+  .role { color: rgba(207,250,254,.78); font-size: 14px; margin-top: 6px; line-height: 1.5; }
+  .grid {
+    display: grid; gap: 20px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 700px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1060px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
+  .card {
+    background: rgba(8,145,178,.13);
+    border: 1px solid rgba(103,232,249,.28);
+    border-radius: 18px; overflow: hidden;
+    backdrop-filter: blur(6px);
+    display: flex; flex-direction: column;
+    transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+    animation: rise .5s ease both;
+  }
+  .card:hover { transform: translateY(-3px); border-color: rgba(103,232,249,.65); background: rgba(8,145,178,.20); box-shadow: 0 14px 30px rgba(0,0,0,.35); }
+  .shot {
+    height: 210px; overflow: hidden; flex: 0 0 auto;
+    border-bottom: 1px solid rgba(103,232,249,.22);
+    background: rgba(3,34,56,.6);
+  }
+  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .shot-initial {
+    height: 100%; display: flex; align-items: center; justify-content: center;
+    background:
+      radial-gradient(300px 200px at 20% 0%, rgba(251,191,36,.22), transparent 60%),
+      linear-gradient(140deg, rgba(8,145,178,.55), rgba(6,58,94,.9));
+    font-size: 92px; font-weight: 800; letter-spacing: -.03em; color: rgba(236,254,255,.92);
+    text-shadow: 0 10px 30px rgba(0,0,0,.45);
+  }
+  .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+  .name { font-size: 20px; font-weight: 700; letter-spacing: -.01em; line-height: 1.25; }
+  .patent { font-size: 11px; font-weight: 700; letter-spacing: .07em; color: #fbbf24; text-transform: uppercase; }
+  .desc { font-size: 14.5px; line-height: 1.5; color: rgba(236,254,255,.92); }
+  .status { font-size: 12.5px; font-weight: 600; color: #a5f3fc; line-height: 1.45; margin-top: 2px; }
+  .more {
+    margin-top: auto; padding-top: 8px;
+    font-size: 14px; font-weight: 600; color: #fbbf24; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .more:hover { text-decoration: underline; }
+  footer { text-align: center; margin-top: 34px; color: rgba(207,250,254,.55); font-size: 12.5px; line-height: 1.6; animation: rise .5s ease both; }
+  footer a { color: rgba(165,243,252,.8); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .grid > *:nth-child(1) { animation-delay: .05s; } .grid > *:nth-child(2) { animation-delay: .10s; }
+  .grid > *:nth-child(3) { animation-delay: .15s; } .grid > *:nth-child(4) { animation-delay: .20s; }
+  .grid > *:nth-child(5) { animation-delay: .25s; } .grid > *:nth-child(6) { animation-delay: .30s; }
+  .grid > *:nth-child(7) { animation-delay: .35s; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Cherry <span class="gold">Labz</span></h1>
+      <p class="tagline">Featured Products</p>
+      <p class="role">The Cherry Labz app family — every product below was built and tested end to end.</p>
+    </header>
+
+    <main class="grid" aria-label="Cherry Labz apps">
+
+      <article class="card">
+        <div class="shot"><img src="apps-img/vaulty.png" alt="vaulty app — Scan Receipt and Auto-Extract Warranties screen"></div>
+        <div class="body">
+          <h2 class="name">vaulty</h2>
+          <p class="desc">Receipt scanner with on-device OCR and warranty tracking.</p>
+          <p class="status">Android + iOS tested, passed · Google Play publishing in preparation</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="shot"><div class="shot-initial" aria-hidden="true">H</div></div>
+        <div class="body">
+          <h2 class="name">HopGuard</h2>
+          <p class="patent">Patent #11</p>
+          <p class="desc">Bluetooth safety monitor.</p>
+          <p class="status">Android tested, passed</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="shot"><img src="apps-img/hello-doctor.png" alt="Hello Doctor app — questionnaire home screen"></div>
+        <div class="body">
+          <h2 class="name">Hello Doctor</h2>
+          <p class="desc">Dissertation and thesis questionnaire that builds the finished document.</p>
+          <p class="status">Tested, passed · publishing on hold</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="shot"><img src="apps-img/mega-audit.png" alt="Mega Audit app — audit results screen"></div>
+        <div class="body">
+          <h2 class="name">Mega Audit</h2>
+          <p class="desc">The complete dissertation audit suite.</p>
+          <p class="status">Tested, passed (37/37 engine match)</p>
+          <a class="more" href="https://chiramdasu.github.io/mega-audit/" target="_blank" rel="noopener">Learn more <span aria-hidden="true">›</span></a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="shot"><img src="apps-img/carsmic.png" alt="Carsmic app — match board with open listings and trips"></div>
+        <div class="body">
+          <h2 class="name">Carsmic</h2>
+          <p class="patent">Patent #22</p>
+          <p class="desc">Shared car rental and relocation matching.</p>
+          <p class="status">Tested, passed</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="shot"><div class="shot-initial" aria-hidden="true">U</div></div>
+        <div class="body">
+          <h2 class="name">UBEx Sales App</h2>
+          <p class="desc">Sales, purchases, and reports for Uma Bhavani Enterprises.</p>
+          <p class="status">Built · deployment pending</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="shot"><div class="shot-initial" aria-hidden="true">C</div></div>
+        <div class="body">
+          <h2 class="name">CalTimesheet</h2>
+          <p class="patent">Patent #34</p>
+          <p class="desc">Chrome extension that turns calendar entries into timesheet rows.</p>
+          <p class="status">Built and tested</p>
+        </div>
+      </article>
+
+    </main>
+
+    <footer>
+      © Cherry Labz · Atlanta, GA<br>
+      <a href="https://chiramdasu.github.io/">chiramdasu.github.io</a>
+    </footer>
+  </div>
+</body>
+</html>
