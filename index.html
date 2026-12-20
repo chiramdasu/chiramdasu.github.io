@@ -191,6 +191,7 @@ h2.sec{text-align:center; font-size:clamp(25px,3.2vw,32px); font-weight:700; let
 .pin-work{background:#f59e0b; color:#231303}
 .pin-edu{background:#0891b2; color:#fff}
 .pin-edu svg{width:15px; height:15px; display:block}
+.pin:focus-visible{outline:3px solid #22d3ee; outline-offset:2px}
 .pin--on{transform:scale(1.32); box-shadow:0 0 0 3px rgba(251,191,36,.75), 0 3px 9px rgba(0,0,0,.5)}
 /* Compact label cards — the first row overlaps the bottom edge of the map */
 .exp-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:-84px; padding:0 20px; position:relative; z-index:3}
@@ -1683,6 +1684,30 @@ body{font-size:clamp(15px,.5vw + 12px,19px)}
     if(scroll && index !== null && rows[index]) rows[index].scrollIntoView({block:'nearest'});
   }
   var started = false;
+  var mapRef = null;
+  function selectIndex(index, scroll){
+    if(mapRef && mapRef.selectPlace) mapRef.selectPlace(index);
+    highlight(index, scroll);
+  }
+  /* Keyboard path (Section 508): the work cards are focusable articles, so
+     Enter/Space must activate them like a click; the education chips get
+     the same explicit handler so every row behaves identically. Map pins are
+     focusable buttons (see marker below) and Enter/Space on a pin selects
+     its place, by delegation so pin re-renders keep working. */
+  rows.forEach(function(row, index){
+    row.addEventListener('click', function(){ selectIndex(index, false); });
+    row.addEventListener('keydown', function(ev){
+      if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); selectIndex(index, false); }
+    });
+  });
+  el.addEventListener('keydown', function(ev){
+    if(ev.key !== 'Enter' && ev.key !== ' ') return;
+    var pin = ev.target && ev.target.closest ? ev.target.closest('.pin') : null;
+    if(!pin) return;
+    var pins = Array.prototype.slice.call(el.querySelectorAll('.pin'));
+    var index = pins.indexOf(pin);
+    if(index >= 0){ ev.preventDefault(); selectIndex(index, true); }
+  });
   function initMap(){
     if(started) return; started = true;
     if(!window.MapHelpers){ showListOnly(); return; }
@@ -1691,16 +1716,14 @@ body{font-size:clamp(15px,.5vw + 12px,19px)}
       places: displayPlaces,
       baseStyle: 'dark',
       marker: function(place, index, selected){
-        if(place && place.kind === 'edu') return '<div class="pin pin-edu' + (selected ? ' pin--on' : '') + '">' + cap + '</div>';
-        return '<div class="pin pin-work' + (selected ? ' pin--on' : '') + '">' + (index + 1) + '</div>';
+        var label = (place && place.label) ? place.label.replace(/"/g, '&quot;') : ('Place ' + (index + 1));
+        var attrs = ' tabindex="0" role="button" aria-label="' + label + '"';
+        if(place && place.kind === 'edu') return '<div class="pin pin-edu' + (selected ? ' pin--on' : '') + '"' + attrs + '>' + cap + '</div>';
+        return '<div class="pin pin-work' + (selected ? ' pin--on' : '') + '"' + attrs + '>' + (index + 1) + '</div>';
       },
       onSelectPlace: function(index){ highlight(index, true); }
     }, showListOnly);
-    if(map){
-      rows.forEach(function(row, index){
-        row.addEventListener('click', function(){ map.selectPlace(index); highlight(index, false); });
-      });
-    }
+    if(map){ mapRef = map; }
     }catch(e){ showListOnly(); }
   }
 
